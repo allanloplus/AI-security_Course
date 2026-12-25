@@ -195,7 +195,7 @@ $("#mAtk").onclick=function(){setMode(0);stop();reset();cap("A","按下「播放
 $("#mDef").onclick=function(){stop();setMode(1);reset();for(var j=0;j<S.length;j++)apply(j,true);mark(5);cap("A","五個盾牌，就是五門課。點任何一個，看它擋在哪裡、事故會在哪一步停下來。");};
 })();
 </script>
-<script>if(parent!==window){document.documentElement.classList.add("emb");var wr=document.querySelector(".wrap"),say=function(){parent.postMessage({mapH:wr.offsetHeight},"*")};new ResizeObserver(say).observe(wr);addEventListener("load",say);}</script>
+<script>if(parent!==window){document.documentElement.classList.add("emb");document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href*='index.html#']");if(!l)return;e.preventDefault();parent.postMessage({go:l.getAttribute("href").split("#")[1]||""},"*");});var wr=document.querySelector(".wrap"),say=function(){parent.postMessage({mapH:wr.offsetHeight},"*")};new ResizeObserver(say).observe(wr);addEventListener("load",say);}</script>
 <style>.emb header>div:first-child,.emb header>p{display:none}.emb header{justify-content:flex-end}.emb body{background:transparent}.emb .wrap{padding:0 0 10px}</style>
 </body>
 </html>

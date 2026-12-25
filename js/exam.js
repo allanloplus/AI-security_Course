@@ -41,7 +41,7 @@
     $("#who").onsubmit = function (e) {
       e.preventDefault(); var d = {}; ["name", "co", "dept", "job"].forEach(function (k) { d[k] = this.elements[k].value.trim(); }, this); AIS.S.me = d; AIS.save();
       draw(Object.assign({}, d)).then(function (url) {
-        $("#out").innerHTML = '<img class="cert" alt="通過證明" src="' + url + '"><p class="acts"><a class="btn pri" download="' + file + "_" + esc(d.name) + '.png" href="' + url + '">下載 PNG</a><button class="btn ghost" id="pr">列印或另存 PDF</button></p>';
+        $("#out").innerHTML = '<img class="cert" alt="通過證明" src="' + url + '"><p class="acts"><a class="btn pri" download="' + file + "_" + esc(d.name) + '.png" href="' + url + '">下載 PNG</a><button class="btn ghost" id="pr">列印或另存 PDF</button></p><p class="hint" style="font-size:14px;color:#667">手機或內嵌頁面上若按鈕沒有反應，請長按上方的證明圖片選擇「儲存圖片」。</p>';
         $("#pr").onclick = function () { var w = window.open(""); if (!w) return; w.document.write('<title>通過證明</title><style>@page{size:A4 landscape;margin:0}body{margin:0}img{width:100%}</style><img src="' + url + '" onload="print()">'); w.document.close(); };
         $("#out").scrollIntoView({ behavior: "smooth", block: "start" });
       });

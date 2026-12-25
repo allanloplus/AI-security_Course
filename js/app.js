@@ -76,6 +76,6 @@
     } else if (a[0] === "about") about(); else if (a[0] === "series") Exam.series(main); else home();
     scrollTo(0, 0); main.focus({ preventScroll: true });
   }
-  window.addEventListener("message", function (e) { var f = $("#mapf"); if (f && e.data && e.data.mapH) f.style.height = Math.ceil(e.data.mapH) + 2 + "px"; });
+  window.addEventListener("message", function (e) { var f = $("#mapf"); if (f && e.data && e.data.mapH) f.style.height = Math.ceil(e.data.mapH) + 2 + "px";  if (f && e.source === f.contentWindow && e.data && typeof e.data.go === "string" && /^c\/[A-Z](\/[a-z0-9\/]*)?$/.test(e.data.go)) location.hash = "#" + e.data.go; });
   window.addEventListener("hashchange", route); route();
 })();
