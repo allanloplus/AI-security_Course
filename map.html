@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<base target="_top">
+<base target="_parent">
 <title>攻防全景圖｜AI 資安風險實戰學程</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,6 +78,8 @@ svg{display:block;width:100%;height:auto}
 .panel .go{display:inline-block;margin-top:12px;background:var(--c);color:#fff;font-weight:700;border-radius:999px;padding:8px 22px;text-decoration:none}
 .panel .what{background:#fdebe7;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-top:10px}.panel .what b{color:var(--red)}
 .hint{color:var(--mut);font-size:14px;margin-top:10px;text-align:center}
+.swipe{display:none;margin:0;text-align:center;font-size:12.5px;color:var(--mut);padding:2px 0 6px}
+@media (max-width:700px){.svgw{overflow-x:auto;-webkit-overflow-scrolling:touch}.svgw svg{width:900px;max-width:none}.swipe{display:block}.tl{flex-wrap:wrap;padding:10px;gap:8px}.tl>button{flex:1 1 100%}.steps{flex:1 1 100%;min-width:0}.steps button{min-width:0;padding:6px 1px}}
 @media (max-width:900px){.courses{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr}.steps button{font-size:0}.steps button b{font-size:11px}}
 </style>
 </head>
@@ -91,14 +93,14 @@ svg{display:block;width:100%;height:auto}
 
   <div class="stage">
     <div class="hud"><div class="clock"><b id="ck">03-09 09:12</b><span id="el">事故開始</span></div><div class="dmg"><div id="d1"><small>外流資料</small><b>0 GB</b></div><div id="d2"><small>被加密檔案</small><b>0</b></div><div id="d3"><small>無人發現</small><b>0 小時</b></div></div></div>
-    <svg viewBox="0 50 1200 470" id="svg" aria-label="範例科技攻防全景圖">
+    <div class="svgw" id="svgw"><svg viewBox="0 50 1200 470" id="svg" aria-label="範例科技攻防全景圖">
       <rect class="zone" x="20" y="70" width="230" height="430" rx="18"/><text class="zt" x="40" y="100">網際網路</text>
       <rect class="zone" x="280" y="70" width="270" height="250" rx="18"/><text class="zt" x="300" y="100">辦公區</text>
       <rect class="zone" x="280" y="340" width="270" height="160" rx="18"/><text class="zt" x="300" y="370">AI 系統</text>
       <rect class="zone" x="580" y="70" width="380" height="430" rx="18"/><text class="zt" x="600" y="100">伺服器區</text>
       <rect class="zone" x="990" y="70" width="190" height="430" rx="18"/><text class="zt" x="1010" y="100">管理與應變</text>
       <g id="paths"></g><g id="nodes"></g><g id="pk"></g><g id="shields"></g>
-    </svg>
+    </svg></div><p class="swipe">← 左右滑動看整張圖 →</p>
     <div class="cap"><img id="capi" src="assets/char/allan-smile.webp" alt=""><div><b id="capw">Allan</b><p id="capt">按下「播放事故」，看看一封信怎麼變成全公司停擺。</p></div></div>
   </div>
 
@@ -148,7 +150,8 @@ function mark(i){[].forEach.call($("#steps").children,function(b,j){b.className=
 function dmg(gb,files,h){$("#d1 b").textContent=gb+" GB";$("#d1").className=gb?"bad":"";$("#d2 b").textContent=files.toLocaleString();$("#d2").className=files?"bad":"";$("#d3 b").textContent=h+" 小時";$("#d3").className=h>=17?"bad":"";}
 var st={gb:0,files:0};
 function reset(){document.querySelectorAll(".node").forEach(function(n){n.setAttribute("class","node")});document.querySelectorAll(".path").forEach(function(p){p.classList.remove("on","blocked")});$("#pk").innerHTML="";st={gb:0,files:0};dmg(0,0,0);$("#ck").textContent=S[0].t;$("#el").textContent="事故開始";mark(-1);}
-function apply(i,instant){var s=S[i];$("#ck").textContent=s.t;$("#el").textContent="已經過 "+s.h+" 小時";
+function focusX(x){var w=$("#svgw");if(w.scrollWidth>w.clientWidth+4)w.scrollTo({left:Math.max(0,x/1200*w.scrollWidth-w.clientWidth/2),behavior:"smooth"});}
+function apply(i,instant){var s=S[i];var fk=s.to||(s.hit&&s.hit[0])||s.from;if(fk&&N[fk])focusX(N[fk].x);$("#ck").textContent=s.t;$("#el").textContent="已經過 "+s.h+" 小時";
  ["path","path2"].forEach(function(k){if(s[k])$("#p_"+s[k]).classList.add("on")});
  (s.hit||[]).forEach(function(k){$("#n_"+k).setAttribute("class","node hit")});(s.lock||[]).forEach(function(k){$("#n_"+k).setAttribute("class","node lock")});
  if(s.soc)$("#n_soc").setAttribute("class","node hit");
@@ -182,7 +185,7 @@ var C=[
 C.forEach(function(c,i){var g=el("g",{class:"shield",id:"s_"+c.id,transform:"translate("+c.x+","+c.y+")"},$("#shields"));el("circle",{r:26,fill:c.c,stroke:c.c},g);var t=el("text",{},g);t.textContent=c.zi;g.onclick=function(){pick(i)};
  var b=document.createElement("button");b.className="cc";b.style.setProperty("--c",c.c);b.innerHTML="<span>"+c.zi+"</span><b>"+c.t+"</b><p>"+c.one+"</p><em>"+c.h+" 小時　"+c.who+"</em>";b.onclick=function(){pick(i)};$("#courses").appendChild(b);});
 function setMode(m){$("#mAtk").classList.toggle("on",m===0);$("#mDef").classList.toggle("on",m===1);document.querySelectorAll(".shield").forEach(function(s){s.classList.toggle("show",m===1);s.classList.toggle("pulse",m===1);s.classList.remove("sel")});if(m===0){$("#panel").innerHTML="";document.querySelectorAll(".cc").forEach(function(b){b.classList.remove("sel")});}}
-function pick(i){var c=C[i];setMode(1);stop();reset();document.querySelectorAll(".cc").forEach(function(b,j){b.classList.toggle("sel",j===i)});document.querySelectorAll(".shield").forEach(function(s,j){s.classList.toggle("sel",j===i);s.classList.toggle("pulse",j!==i)});
+function pick(i){var c=C[i];setMode(1);stop();reset();focusX(c.x);document.querySelectorAll(".cc").forEach(function(b,j){b.classList.toggle("sel",j===i)});document.querySelectorAll(".shield").forEach(function(s,j){s.classList.toggle("sel",j===i);s.classList.toggle("pulse",j!==i)});
  /* 重播到被擋下的那一步 */
  if(c.alt){["ai","ai2","ai3"].forEach(function(p){$("#p_"+p).classList.add("on")});fly("ai","ai2");setTimeout(function(){["ai2","ai3"].forEach(function(p){var e=$("#p_"+p);e.classList.remove("on");e.classList.add("blocked")});c.safe.forEach(function(k){$("#n_"+k).setAttribute("class","node safe")});},1500);cap("A","這條路不在那 94 小時裡，但一樣致命。"+c.one+"。");}
  else{for(var j=0;j<c.stopAt;j++)apply(j,true);var s=S[c.stopAt];$("#ck").textContent=s.t;$("#el").textContent="在這一步被擋下";if(c.block){var e=$("#p_"+c.block);e.classList.remove("on");e.classList.add("blocked");}c.safe.forEach(function(k){$("#n_"+k).setAttribute("class","node safe")});

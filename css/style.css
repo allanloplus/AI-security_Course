@@ -208,6 +208,7 @@ ol.done li{counter-increment:d;background:var(--okbg);border-radius:10px;padding
 .kit pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:14.5px/1.75 "Noto Sans TC",Consolas,monospace;max-height:460px;overflow:auto}
 
 @media (max-width:900px){.grid5{grid-template-columns:1fr 1fr}.cast ul{grid-template-columns:repeat(4,1fr)}.hero{grid-template-columns:1fr;padding:24px 20px 0}.hpic img{height:200px}.hpic img+img{height:170px}.foot2{grid-template-columns:1fr}}
+@media (max-width:920px){.top{position:static;padding:6px 12px;gap:6px}.top nav{margin-left:0;width:100%;justify-content:space-between}}
 @media (max-width:640px){main{padding:14px 12px 40px}.grid5{grid-template-columns:1fr}.board{padding:18px 16px;height:400px}.stage{min-height:400px}.cover img{display:none}.talker{width:54px;height:54px}.said p{font-size:16px}.b-compare,.b-quad,.pairs,.who{grid-template-columns:1fr}.b-flow{flex-direction:column;gap:10px}.b-flow li:after{display:none}.top nav a{padding:5px 8px}.play{padding:16px 14px}.who button{grid-column:1}.lv li{padding:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.top,footer,.ctl,.talk{display:none}}

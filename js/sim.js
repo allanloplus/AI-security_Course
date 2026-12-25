@@ -169,7 +169,7 @@
     function go(k) {
       i = k; dots(); q(".snext").hidden = true; tip(""); q(".sprog").innerHTML = ""; onMiss = null; AIS.stop();
       if (k >= sc.length) { if (live) { P.lesson[n] = 1; P.step[n] = 0; AIS.save(); } return L.game ? game() : null; }
-      var s = sc[k]; if (live) { P.step[n] = k; AIS.save(); } q(".smt").textContent = s.task || ""; scr.innerHTML = ""; scr.scrollTop = 0;
+      var s = sc[k]; if (live) { P.step[n] = k; AIS.save(); } q(".smt").textContent = s.task || ""; scr.innerHTML = ""; scr.scrollTop = 0; if (window.innerWidth <= 920 && !opt.cls && root.getBoundingClientRect().top < -40) window.scrollTo(0, root.getBoundingClientRect().top + window.pageYOffset);
       R[s.k](s, ctx(function (auto) { (s.sig || []).forEach(function (x) { var e = qq(".ssig span")[x]; e && e.classList.add("on"); }); if (auto) return opt.onNext ? opt.onNext() : go(k + 1); if (s.done) say(s.done); next(k + 1 < sc.length ? "下一步 ▶" : L.game ? "換你上場：" + L.game.name + " ▶" : "完成", function () { opt.onNext ? opt.onNext() : go(k + 1); }); }));
       if (s.say) say(s.say);
     }
