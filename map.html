@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<title>攻防全景圖｜AI 資安風險實戰學程</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{--ink:#16202b;--ink2:#4a5664;--mut:#6d7986;--bg:#f4f6fa;--line:#dde3ea;--red:#d6402b;--K:#2f6fed;--A:#d6402b;--P:#0e8f9a;--D:#6a4fd8;--G:#b97a00;--sun:#ffc93c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 20px 50px}
+header{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+header h1{font-size:30px;font-weight:900;margin:0;line-height:1.25}
+header p{margin:0;color:var(--ink2);flex:1;min-width:260px}
+.kick{font-weight:700;color:var(--P);font-size:14px;letter-spacing:.06em}
+.modes{display:flex;gap:8px}
+.modes button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;color:var(--ink2)}
+.modes button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(22,32,43,.07)}
+svg{display:block;width:100%;height:auto}
+.zone{fill:#f7f9fc;stroke:#dde3ea;stroke-width:2;rx:18}
+.zt{font-size:15px;font-weight:700;fill:#6d7986}
+.node rect{fill:#fff;stroke:#c9d2dc;stroke-width:2.5;transition:fill .5s,stroke .5s}
+.node text{font-size:14px;font-weight:700;fill:#16202b;text-anchor:middle}
+.node .sub{font-size:11.5px;font-weight:500;fill:#6d7986}
+.node .ico{font-size:26px}
+.node.hit rect{fill:#fdebe7;stroke:var(--red)}
+.node.hit{animation:shake .5s}
+.node.safe rect{fill:#e6f6ec;stroke:#12824a}
+.node.lock rect{fill:#3a2b2b;stroke:#000}.node.lock text{fill:#fff}.node.lock .sub{fill:#ffb3a6}
+@keyframes shake{20%{transform:translate(-4px,0)}40%{transform:translate(4px,0)}60%{transform:translate(-3px,0)}80%{transform:translate(3px,0)}}
+.path{fill:none;stroke:#c9d2dc;stroke-width:3;stroke-dasharray:6 8;opacity:.0;transition:opacity .4s}
+.path.on{opacity:1;stroke:var(--red);animation:flow 1s linear infinite}
+.path.alt.on{stroke:#0e8f9a}
+.path.blocked{opacity:1;stroke:#12824a;stroke-dasharray:none;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pkt{fill:var(--red);filter:drop-shadow(0 0 6px rgba(214,64,43,.8))}
+.shield{cursor:pointer;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .5s}
+.shield.show{opacity:1}
+.shield circle{stroke:#fff;stroke-width:4;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.shield text{fill:#fff;font-weight:900;font-size:26px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.shield:hover{transform:scale(1.15)}
+.shield.pulse circle{animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{stroke-width:4;stroke-opacity:1}100%{stroke-width:26;stroke-opacity:0}}
+.shield.sel circle{stroke:var(--sun);stroke-width:6}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 0;flex-wrap:wrap}
+.clock{background:var(--ink);color:#fff;border-radius:14px;padding:8px 16px;display:flex;gap:14px;align-items:baseline}
+.clock b{font:900 26px Consolas,monospace;color:var(--sun)}
+.clock span{font-size:13px;color:#c5ced8}
+.dmg{display:flex;gap:8px}
+.dmg div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 14px;text-align:center;min-width:92px}
+.dmg small{display:block;font-size:11.5px;color:var(--mut)}.dmg b{font:900 19px Consolas,monospace}
+.dmg div.bad{border-color:var(--red);background:#fdebe7}.dmg div.bad b{color:var(--red)}
+.cap{margin:0 16px 14px;background:#16202b;color:#fff;border-radius:16px;padding:12px 20px;display:flex;gap:14px;align-items:center;min-height:68px}
+.cap img{width:54px;height:54px;border-radius:50%;background:#fff;object-fit:cover;object-position:top;flex:none}
+.cap b{color:var(--sun);display:block;font-size:13px}.cap p{margin:0;font-size:17px;line-height:1.5}
+.tl{display:flex;align-items:center;gap:12px;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 16px}
+.tl>button{border:0;background:var(--red);color:#fff;font-weight:900;border-radius:999px;padding:9px 22px;white-space:nowrap}
+.steps{display:flex;flex:1;gap:4px}
+.steps button{flex:1;border:0;background:#eef1f5;border-radius:10px;padding:6px 4px;font-size:12.5px;color:var(--ink2);line-height:1.35;border-bottom:4px solid transparent}
+.steps button b{display:block;font:700 12px Consolas,monospace;color:var(--mut)}
+.steps button.on{background:#fdebe7;color:var(--red);border-bottom-color:var(--red)}.steps button.done{background:#fff4dc}
+.steps button.stop{background:#e6f6ec;color:#12824a;border-bottom-color:#12824a}
+.courses{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.cc{background:#fff;border:2px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:12px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left}
+.cc:hover,.cc.sel{transform:translateY(-4px);box-shadow:0 8px 22px rgba(22,32,43,.12);border-color:var(--c)}
+.cc span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--c);color:#fff;font-weight:900;font-size:22px;margin-right:8px;vertical-align:middle}
+.cc b{font-size:16px;vertical-align:middle}.cc p{margin:8px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.cc em{font-style:normal;display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--c)}
+.panel{margin-top:14px;background:#fff;border:2px solid var(--c,#dde3ea);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.panel h2{margin:0 0 4px;font-size:22px}.panel h3{margin:0 0 6px;font-size:14px;color:var(--c)}
+.panel p{margin:0;color:var(--ink2)}.panel ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15px}
+.panel .go{display:inline-block;margin-top:12px;background:var(--c);color:#fff;font-weight:700;border-radius:999px;padding:8px 22px;text-decoration:none}
+.panel .what{background:#fdebe7;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-top:10px}.panel .what b{color:var(--red)}
+.hint{color:var(--mut);font-size:14px;margin-top:10px;text-align:center}
+@media (max-width:900px){.courses{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr}.steps button{font-size:0}.steps button b{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="kick">AI 資安風險實戰學程　｜　學程主軸</div><h1>一場 94 小時的事故，五個本來擋得住的地方</h1></div>
+    <p>範例科技被 AI 寫的一封釣魚信攻破，94 小時後全公司停擺。這個學程的五門課，就是這條攻擊路徑上的五個攔截點。先播放事故，再看每門課擋在哪裡。</p>
+    <div class="modes"><button id="mAtk" class="on">① 事故重播</button><button id="mDef">② 五個攔截點</button></div>
+  </header>
+
+  <div class="stage">
+    <div class="hud"><div class="clock"><b id="ck">03-09 09:12</b><span id="el">事故開始</span></div><div class="dmg"><div id="d1"><small>外流資料</small><b>0 GB</b></div><div id="d2"><small>被加密檔案</small><b>0</b></div><div id="d3"><small>無人發現</small><b>0 小時</b></div></div></div>
+    <svg viewBox="0 50 1200 470" id="svg" aria-label="範例科技攻防全景圖">
+      <rect class="zone" x="20" y="70" width="230" height="430" rx="18"/><text class="zt" x="40" y="100">網際網路</text>
+      <rect class="zone" x="280" y="70" width="270" height="250" rx="18"/><text class="zt" x="300" y="100">辦公區</text>
+      <rect class="zone" x="280" y="340" width="270" height="160" rx="18"/><text class="zt" x="300" y="370">AI 系統</text>
+      <rect class="zone" x="580" y="70" width="380" height="430" rx="18"/><text class="zt" x="600" y="100">伺服器區</text>
+      <rect class="zone" x="990" y="70" width="190" height="430" rx="18"/><text class="zt" x="1010" y="100">管理與應變</text>
+      <g id="paths"></g><g id="nodes"></g><g id="pk"></g><g id="shields"></g>
+    </svg>
+    <div class="cap"><img id="capi" src="assets/char/allan-smile.webp" alt=""><div><b id="capw">Allan</b><p id="capt">按下「播放事故」，看看一封信怎麼變成全公司停擺。</p></div></div>
+  </div>
+
+  <div class="tl"><button id="play">▶ 播放事故</button><div class="steps" id="steps"></div></div>
+  <div class="courses" id="courses"></div>
+  <div id="panel"></div>
+  <p class="hint">公司、人物、位址與數據皆為虛構。</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg",$=function(s){return document.querySelector(s)};
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||$("#svg")).appendChild(e);return e;}
+/* 節點 */
+var N={
+ devil:{x:135,y:190,ico:"😈",t:"大魔王",s:"手上有 AI"},
+ c2:{x:135,y:400,ico:"🗄️",t:"外部主機",s:"198.51.100.77"},
+ hua:{x:415,y:190,ico:"💻",t:"阿花的電腦",s:"PC-SALES-07"},
+ bot:{x:345,y:430,ico:"🤖",t:"AI 客服小範",s:"訂購平台"},
+ agent:{x:485,y:430,ico:"🧠",t:"範例通",s:"讀檔＋寄信"},
+ shop:{x:680,y:180,ico:"🛒",t:"訂購平台",s:"對外服務"},
+ dc:{x:860,y:180,ico:"🔑",t:"DC01",s:"帳號主機"},
+ fs:{x:680,y:400,ico:"📁",t:"FS01",s:"檔案主機"},
+ erp:{x:860,y:400,ico:"🏭",t:"ERP",s:"接單出貨"},
+ soc:{x:1085,y:190,ico:"📡",t:"監控告警",s:"沒有人看"},
+ boss:{x:1085,y:400,ico:"🧑‍💼",t:"管理階層",s:"沒有應變手冊"}
+};
+Object.keys(N).forEach(function(k){var n=N[k],g=el("g",{class:"node",id:"n_"+k},$("#nodes"));el("rect",{x:n.x-62,y:n.y-46,width:124,height:96,rx:16},g);
+ var a=el("text",{x:n.x,y:n.y-10,class:"ico"},g);a.textContent=n.ico;var b=el("text",{x:n.x,y:n.y+20},g);b.textContent=n.t;var c=el("text",{x:n.x,y:n.y+38,class:"sub"},g);c.textContent=n.s;});
+function P(id,a,b,alt){var A=N[a],B=N[b],mx=(A.x+B.x)/2,my=(A.y+B.y)/2-30;return el("path",{id:"p_"+id,class:"path"+(alt?" alt":""),d:"M"+A.x+" "+A.y+" Q"+mx+" "+my+" "+B.x+" "+B.y},$("#paths"));}
+P("mail","devil","hua");P("cred","hua","dc");P("fs","dc","fs");P("out","fs","c2");P("erp","fs","erp");P("ai","devil","bot",1);P("ai2","bot","agent",1);P("ai3","agent","fs",1);
+
+/* 事故步驟 */
+var S=[
+ {t:"03-09 09:12",h:0,k:"釣魚信寄達",w:"D",say:"用 AI 讀完他們的官網和徵才頁，寫一封冒充供應商的信。沒有錯字，訂單編號還是真的。",path:"mail",hit:[],from:"devil",to:"hua"},
+ {t:"03-09 09:31",h:0,k:"阿花啟用巨集",w:"F",say:"信上說今天要確認，我就按了「啟用內容」……表格是空的，我以為檔案壞了。",hit:["hua"]},
+ {t:"03-10 02:14",h:17,k:"偷到服務帳號",w:"D",say:"業務電腦上居然存著備份帳號的密碼。半夜兩點，用它登入檔案主機，沒有人會注意。",path:"cred",path2:"fs",hit:["dc","fs"],from:"hua",to:"fs",soc:1},
+ {t:"03-11 01:40",h:40,k:"外傳 38 GB",w:"D",say:"報價、客戶名單、員工資料，一個多小時搬完。告警有響，但沒有人看。",path:"out",from:"fs",to:"c2",gb:38,soc:1},
+ {t:"03-12 22:40",h:85,k:"勒索加密",w:"D",say:"資料到手了，最後把檔案主機和 ERP 全部加密，留下勒索信。",path:"erp",from:"fs",to:"erp",lock:["fs","erp"],files:13600},
+ {t:"03-13 07:50",h:94,k:"終於有人發現",w:"M",say:"我以為只是當機，重開機兩次都沒好……然後才想到要通報。",hit:["boss","soc"]}
+];
+var WHO={D:["大魔王","devil-face.webp"],F:["阿花","auditee-f.webp"],M:["阿發","auditee-m.webp"],A:["Allan","allan-smile.webp"],R:["阿拉蕾","arale-explain.webp"]};
+S.forEach(function(s,i){var b=document.createElement("button");b.innerHTML="<b>"+s.t.slice(3)+"</b>"+s.k;b.onclick=function(){stop();reset();for(var j=0;j<=i;j++)apply(j,true);cap(S[i].w,S[i].say);mark(i);};$("#steps").appendChild(b);});
+function cap(w,t){$("#capw").textContent=WHO[w][0];$("#capi").src="assets/char/"+WHO[w][1];$("#capt").textContent=t;}
+function mark(i){[].forEach.call($("#steps").children,function(b,j){b.className=j===i?"on":j<i?"done":"";});}
+function dmg(gb,files,h){$("#d1 b").textContent=gb+" GB";$("#d1").className=gb?"bad":"";$("#d2 b").textContent=files.toLocaleString();$("#d2").className=files?"bad":"";$("#d3 b").textContent=h+" 小時";$("#d3").className=h>=17?"bad":"";}
+var st={gb:0,files:0};
+function reset(){document.querySelectorAll(".node").forEach(function(n){n.setAttribute("class","node")});document.querySelectorAll(".path").forEach(function(p){p.classList.remove("on","blocked")});$("#pk").innerHTML="";st={gb:0,files:0};dmg(0,0,0);$("#ck").textContent=S[0].t;$("#el").textContent="事故開始";mark(-1);}
+function apply(i,instant){var s=S[i];$("#ck").textContent=s.t;$("#el").textContent="已經過 "+s.h+" 小時";
+ ["path","path2"].forEach(function(k){if(s[k])$("#p_"+s[k]).classList.add("on")});
+ (s.hit||[]).forEach(function(k){$("#n_"+k).setAttribute("class","node hit")});(s.lock||[]).forEach(function(k){$("#n_"+k).setAttribute("class","node lock")});
+ if(s.soc)$("#n_soc").setAttribute("class","node hit");
+ if(s.gb)st.gb=s.gb;if(s.files)st.files=s.files;dmg(st.gb,st.files,s.h);
+ if(!instant&&s.path)fly(s.path,s.path2);}
+function fly(a,b){var ids=[a].concat(b?[b]:[]),k=0;(function run(){var p=$("#p_"+ids[k]);if(!p)return;var L=p.getTotalLength(),c=el("circle",{r:9,class:"pkt"},$("#pk")),t0=performance.now();
+ (function f(now){var u=Math.min(1,(now-t0)/1100),pt=p.getPointAtLength(L*u);c.setAttribute("cx",pt.x);c.setAttribute("cy",pt.y);if(u<1)requestAnimationFrame(f);else{c.remove();if(++k<ids.length)run();}})(t0);})();}
+var timer=0,cur=-1;
+function stop(){clearTimeout(timer);$("#play").textContent="▶ 播放事故";}
+function play(until,onend){stop();reset();cur=-1;$("#play").textContent="■ 停止";(function next(){cur++;if(cur>=S.length||(until!=null&&cur>until)){stop();onend&&onend();return;}apply(cur);cap(S[cur].w,S[cur].say);mark(cur);timer=setTimeout(next,4200);})();}
+$("#play").onclick=function(){if($("#play").textContent[0]==="■"){stop();return;}setMode(0);play(null,function(){cap("A","94 小時。一封信、一組密碼、一個沒人看的告警、一個沒人敢做的決定。現在按「② 五個攔截點」，看看哪裡本來擋得住。");$("#mDef").classList.add("glow");});};
+
+/* 五個攔截點 */
+var C=[
+ {id:"K",zi:"知",c:"#2f6fed",t:"AI 風險全景圖",h:3,x:300,y:150,stopAt:0,who:"全體同仁、主管",
+  one:"阿花認得出這封信，事故在第一步就結束",what:"沒有錯字的釣魚信，舊的判斷方法失效；同仁不知道哪些資料能給 AI。",
+  learn:["用「催、怪、錢與密碼」三個訊號辨識 AI 釣魚與深偽","依資料分級判斷什麼能貼給 AI","以主管身分訂出部門守則，處理同仁誤貼資料"],out:["可疑信件判讀提示詞","AI 使用守則一頁版","部門 AI 風險自評表"],safe:["hua"],block:"mail"},
+ {id:"A",zi:"攻",c:"#d6402b",t:"AI 紅隊助手實作",h:6,x:770,y:115,stopAt:2,who:"資訊、資安人員",
+  one:"事故前就先檢測出來：密碼存在業務電腦、網路沒有分段",what:"服務帳號密碼放在業務電腦上，辦公區可以直通伺服器，從來沒有人檢查過。",
+  learn:["寫授權書與交戰規則，用設定檔把 AI 鎖在範圍內","用 Claude 規劃、判讀掃描結果、驗證弱點","審核 AI 寫的報告，交付管理版與技術版"],out:["授權檢測計畫書","檢測報告","弱點追蹤改善表"],safe:["dc","fs"],block:"cred"},
+ {id:"P",zi:"護",c:"#0e8f9a",t:"企業 AI 應用安全檢測",h:6,x:415,y:375,stopAt:null,who:"資訊、資安、開發人員",
+  one:"堵住另一條路：AI 客服被套話、範例通被文件裡的指令騙去寄出資料",what:"大魔王還有第二條路。範例通能讀全部檔案又能寄信，一份藏了指令的文件就能讓它把薪資表寄出去。",
+  learn:["畫出 AI 應用的威脅模型","實測提示詞注入、資料外洩與 Agent 權限","做上線前安全審查與供應商提問"],out:["AI 應用檢測報告","Agent 權限基準","上線前審查表"],safe:["bot","agent"],alt:1},
+ {id:"D",zi:"守",c:"#6a4fd8",t:"AI 藍隊工作坊",h:6,x:1000,y:150,stopAt:3,who:"資安、維運人員",
+  one:"半夜的異常登入與 38 GB 外傳，當下就有人收到預警",what:"告警其實有響，但沒有人看；情資五天前就公開了，也沒有人讀。",
+  learn:["讓情資自動整理成週報","把日誌變成偵測規則，降低誤報","用 AI 還原攻擊時間軸、排修補順序"],out:["情資週報","偵測規則與測試紀錄","修補優先排序表"],safe:["soc","fs"],block:"out"},
+ {id:"G",zi:"治",c:"#b97a00",t:"事故應變與 AI 治理",h:6,x:1085,y:320,stopAt:5,who:"資安主管、應變小組、管理階層",
+  one:"發現之後 35 分鐘才通報、重開機毀掉證據：有手冊就不會發生",what:"沒有人知道誰能決定斷網、要不要付贖金、什麼時候通報；AI 也沒有人管。",
+  learn:["寫應變手冊，分清楚哪些可以自動、哪些要人核准","桌上演練：資訊不完整時怎麼做決定","建 AI 清冊與治理框架，用數字說服老闆"],out:["應變 Playbook","AI 治理草案","90 天行動計畫"],safe:["boss"]}
+];
+C.forEach(function(c,i){var g=el("g",{class:"shield",id:"s_"+c.id,transform:"translate("+c.x+","+c.y+")"},$("#shields"));el("circle",{r:26,fill:c.c,stroke:c.c},g);var t=el("text",{},g);t.textContent=c.zi;g.onclick=function(){pick(i)};
+ var b=document.createElement("button");b.className="cc";b.style.setProperty("--c",c.c);b.innerHTML="<span>"+c.zi+"</span><b>"+c.t+"</b><p>"+c.one+"</p><em>"+c.h+" 小時　"+c.who+"</em>";b.onclick=function(){pick(i)};$("#courses").appendChild(b);});
+function setMode(m){$("#mAtk").classList.toggle("on",m===0);$("#mDef").classList.toggle("on",m===1);document.querySelectorAll(".shield").forEach(function(s){s.classList.toggle("show",m===1);s.classList.toggle("pulse",m===1);s.classList.remove("sel")});if(m===0){$("#panel").innerHTML="";document.querySelectorAll(".cc").forEach(function(b){b.classList.remove("sel")});}}
+function pick(i){var c=C[i];setMode(1);stop();reset();document.querySelectorAll(".cc").forEach(function(b,j){b.classList.toggle("sel",j===i)});document.querySelectorAll(".shield").forEach(function(s,j){s.classList.toggle("sel",j===i);s.classList.toggle("pulse",j!==i)});
+ /* 重播到被擋下的那一步 */
+ if(c.alt){["ai","ai2","ai3"].forEach(function(p){$("#p_"+p).classList.add("on")});fly("ai","ai2");setTimeout(function(){["ai2","ai3"].forEach(function(p){var e=$("#p_"+p);e.classList.remove("on");e.classList.add("blocked")});c.safe.forEach(function(k){$("#n_"+k).setAttribute("class","node safe")});},1500);cap("A","這條路不在那 94 小時裡，但一樣致命。"+c.one+"。");}
+ else{for(var j=0;j<c.stopAt;j++)apply(j,true);var s=S[c.stopAt];$("#ck").textContent=s.t;$("#el").textContent="在這一步被擋下";if(c.block){var e=$("#p_"+c.block);e.classList.remove("on");e.classList.add("blocked");}c.safe.forEach(function(k){$("#n_"+k).setAttribute("class","node safe")});
+  [].forEach.call($("#steps").children,function(b,j){b.className=j<c.stopAt?"done":j===c.stopAt?"stop":"";});cap("R","如果上過「"+c.zi+"」："+c.one+"。");}
+ $("#panel").innerHTML='<div class="panel" style="--c:'+c.c+'"><div><h3>'+c.zi+"　"+c.h+" 小時　"+c.who+"</h3><h2>"+c.t+'</h2><p>'+c.one+'。</p><div class="what"><b>當時的破口　</b>'+c.what+'</div><a class="go" href="index.html#c/'+c.id+'">進入這門課</a></div><div><h3>你會學到</h3><ul>'+c.learn.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></div><div><h3>帶回公司的產出</h3><ul>"+c.out.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></div></div>";}
+$("#mAtk").onclick=function(){setMode(0);stop();reset();cap("A","按下「播放事故」，看看一封信怎麼變成全公司停擺。");};
+$("#mDef").onclick=function(){stop();setMode(1);reset();for(var j=0;j<S.length;j++)apply(j,true);mark(5);cap("A","五個盾牌，就是五門課。點任何一個，看它擋在哪裡、事故會在哪一步停下來。");};
+})();
+</script>
+<script>if(parent!==window){document.documentElement.classList.add("emb");var wr=document.querySelector(".wrap"),say=function(){parent.postMessage({mapH:wr.offsetHeight},"*")};new ResizeObserver(say).observe(wr);addEventListener("load",say);}</script>
+<style>.emb header>div:first-child,.emb header>p{display:none}.emb header{justify-content:flex-end}.emb body{background:transparent}.emb .wrap{padding:0 0 10px}</style>
+</body>
+</html>

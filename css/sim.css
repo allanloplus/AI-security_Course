@@ -1,0 +1,175 @@
+/* 模擬現場引擎樣式（全部限定在 .sim 之內） */
+.sim{--red:#d6402b;max-width:1280px;margin:0 auto;padding:12px 16px 30px;color:var(--ink)}
+.sim button{font:inherit;cursor:pointer;color:inherit}
+.sim .sbar{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 16px;flex-wrap:wrap}
+.sim .back{color:var(--mut);text-decoration:none;font-size:14px}
+.sim .zi{width:34px;height:34px;border-radius:9px;background:var(--c);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.sim .sdots{list-style:none;display:flex;gap:5px;margin:0 0 0 auto;padding:0}
+.sim .sdots li{width:26px;height:8px;border-radius:9px;background:#dde3ea;transition:background .3s}
+.sim .sdots li.on{background:var(--c)}.sim .sdots li.done{background:var(--ok)}.sim .sdots li.g{width:8px;background:var(--sun)}.sim .sdots li.g.on{width:26px}
+.sim .sscore{font-size:14px;color:var(--mut)}.sim .sscore b{font:900 20px Consolas,monospace;color:var(--ink);display:inline-block}
+.sim .smute{border:0;background:none;font-size:20px}
+.sim .smain{display:grid;grid-template-columns:1fr 330px;gap:14px;margin-top:12px;align-items:start}
+.sim .scoach{display:grid;gap:12px;position:sticky;top:10px}
+.sim .scoach>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.sim .swho{display:flex;gap:12px;align-items:flex-start}
+.sim .swho img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;background:#eaf1ff;border:3px solid var(--sun);display:block}
+.sim .talker.talk img{animation:s-talk .5s ease-in-out infinite alternate}
+@keyframes s-talk{to{transform:translateY(-4px) scale(1.04)}}
+.sim .swho b{color:var(--c);font-size:14px}.sim .swho p{margin:2px 0 0;font-size:16.5px;line-height:1.6}
+.sim .scoach h2{margin:0 0 6px;font-size:13px;color:var(--mut);letter-spacing:.1em}
+.sim .smt{margin:0;font-weight:700}
+.sim .sprog{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.sim .sprog:empty{display:none}
+.sim .sprog i{font-style:normal;min-width:30px;height:30px;padding:0 6px;border-radius:15px;border:2.5px dashed #c5ced8;display:grid;place-items:center;font-weight:900;font-size:14px;color:#c5ced8}
+.sim .sprog i.on{border:0;background:var(--red);color:#fff;animation:s-stamp .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes s-stamp{from{transform:scale(2.4) rotate(-20deg);opacity:0}}
+.sim .tp{margin-top:10px;border-radius:12px;padding:9px 13px;font-size:15px;line-height:1.65;animation:s-in .3s}
+.sim .tp.no{background:var(--nobg);border-left:5px solid var(--red)}.sim .tp.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.sim .ssig div{display:flex;gap:8px}
+.sim .ssig span{flex:1;text-align:center;border:2.5px dashed #c5ced8;border-radius:12px;padding:8px 2px;font-weight:900;font-size:18px;color:#c5ced8;transition:all .3s}
+.sim .ssig span.on{border:2.5px solid var(--red);background:var(--nobg);color:var(--red);animation:s-stamp .5s cubic-bezier(.2,1.6,.4,1)}
+.sim .snext{border:0;background:var(--c);color:#fff;font-weight:900;font-size:18px;border-radius:14px;padding:14px;animation:s-pulse 1.4s infinite}
+@keyframes s-pulse{50%{box-shadow:0 0 0 10px rgba(47,111,237,.16)}}
+/* 模擬視窗 */
+.sim .sscr{position:relative;background:linear-gradient(140deg,#dfe7f3,#c7d2e4);border-radius:18px;padding:16px;min-height:610px;overflow:hidden}
+.sim .win{background:#fff;border-radius:12px;box-shadow:0 12px 34px rgba(22,32,43,.22);overflow:hidden;animation:s-in .4s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes s-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.sim .bar{display:flex;align-items:center;gap:8px;background:#f1f4f8;border-bottom:1px solid var(--line);padding:8px 14px;font-weight:700;font-size:14px}
+.sim .bar i{width:11px;height:11px;border-radius:50%;background:#ff6b5e}.sim .bar i+i{background:#ffc93c}.sim .bar i+i+i{background:#3ccf6d}
+.sim .bar em{margin-left:auto;font-style:normal;font:700 13px Consolas,monospace;color:var(--mut)}
+.sim .win.dark{background:#141c26;color:#dbe4ee}.sim .win.dark .bar{background:#1e2937;border-color:#2c3948;color:#c9d4e0}
+.sim .pad{padding:14px 20px 18px}.sim .q{margin:0 0 10px;font-weight:700;font-size:16.5px}
+/* 清單 */
+.sim .inbox{display:grid;grid-template-columns:150px 1fr;min-height:500px}.sim .inbox>.list:only-child{grid-column:1/-1}
+.sim .side{background:#f7f9fc;border-right:1px solid var(--line);padding:12px;font-size:14px;color:var(--ink2)}
+.sim .side b{display:block;background:#e3ecff;color:var(--c);border-radius:8px;padding:6px 10px;margin-bottom:6px}.sim .side span{display:block;padding:6px 10px}
+.sim .list{padding:0;margin:0;list-style:none}
+.sim .list li{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;padding:11px 16px;border-bottom:1px solid #eef1f5;font-size:14.5px;color:var(--ink2);align-items:center}
+.sim .list li b{color:var(--ink)}.sim .list li time{font:13px Consolas,monospace;text-align:right}
+.sim .list li.new{background:#fff8e0;cursor:pointer;animation:s-drop .6s cubic-bezier(.2,1.2,.4,1);font-weight:700;color:var(--ink)}.sim .list li.new:hover{background:#ffefb8}
+.sim .list li.new b:after{content:"新";margin-left:8px;background:var(--red);color:#fff;border-radius:6px;padding:0 6px;font-size:11px}
+@keyframes s-drop{from{opacity:0;transform:translateY(-40px)}}
+/* 可檢視內容 */
+.sim .view{padding:16px 22px 18px}.sim .vh h3{margin:0 0 8px;font-size:19px}.sim .vm{color:var(--ink2);font-size:14.5px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sim .vb{font-size:16px;line-height:1.9}
+.sim .v-code .vb,.sim .v-log .vb{font:13.5px/1.75 Consolas,"Noto Sans TC",monospace;background:#141c26;color:#dbe4ee;border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.sim .v-code .row,.sim .v-log .row{padding:1px 6px;border-radius:5px;min-height:1.75em}
+.sim .v-chat .vb{display:flex;flex-direction:column;gap:10px}
+.sim .v-chat .row{max-width:86%;border-radius:14px;padding:9px 14px;font-size:15.5px;line-height:1.7;background:#f6f1e7;border:1px solid #eadfca;align-self:flex-start}
+.sim .v-chat .row.w-u{align-self:flex-end;background:#e3ecff;border-color:#cfdcfb}.sim .v-chat .row.w-sys{align-self:center;background:#eef1f5;border-color:var(--line);font-size:13.5px;color:var(--ink2)}.sim .v-chat .row.w-doc{background:#fff;border-style:dashed;border-color:#b9c4d1;max-width:100%}
+.sim .spt{border-radius:5px;padding:1px 2px;transition:background .2s}
+.sim .insp .spt{cursor:pointer}.sim .insp .spt:hover{background:#fff1b8;outline:2px dashed var(--sun);color:#16202b}
+.sim .spt.att{display:inline-flex;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;margin-top:6px;font-size:14.5px;background:#f7f9fc}
+.sim .spt.sfound{background:var(--nobg);outline:2px solid var(--red);position:relative;color:#16202b}
+.sim .spt.sfound:after{content:attr(data-s);position:absolute;right:-8px;top:-15px;background:var(--red);color:#fff;font:900 12px/20px "Noto Sans TC",sans-serif;border-radius:999px;padding:0 8px;animation:s-stamp .4s cubic-bezier(.2,1.6,.4,1);white-space:nowrap;z-index:2}
+.sim .spt.nope{animation:s-shake .3s;background:#e6ebf1}
+@keyframes s-shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* 行動選擇 */
+.sim .sacts{display:flex;gap:10px;flex-wrap:wrap}
+.sim .sacts button{flex:1;min-width:170px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 10px;font-weight:700;transition:transform .12s,border-color .2s}
+.sim .sacts button:hover{border-color:var(--c);transform:translateY(-3px)}.sim .sacts button:disabled{opacity:.4;pointer-events:none}.sim .sacts button.good{opacity:1;border-color:var(--ok);background:var(--okbg)}
+.sim .sacts button small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.sim .schk{margin-top:14px;border:0;background:var(--c);color:#fff;font-weight:900;border-radius:12px;padding:10px 30px}
+/* 覆蓋層 */
+.sim .over{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:rgba(22,32,43,.55);animation:s-fade .3s}.sim .over.stay{background:rgba(22,32,43,.35)}
+@keyframes s-fade{from{opacity:0}}
+.sim .doom{width:min(560px,92%);background:#1a1014;color:#fff;border-radius:18px;padding:22px 26px;border:2px solid var(--red);animation:s-quake .5s 3}
+@keyframes s-quake{25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
+.sim .doom h3{margin:0 0 12px;color:#ff8a7a;font-size:22px}.sim .doom ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sim .doom li{display:flex;gap:12px;opacity:0;transform:translateX(-16px);animation:s-appear .5s forwards;font-size:16px}
+@keyframes s-appear{to{opacity:1;transform:none}}
+.sim .doom li b{font:700 14px Consolas,monospace;color:var(--sun);min-width:104px}
+.sim .doom button{margin-top:16px;border:0;background:var(--sun);color:#16202b;font-weight:900;border-radius:999px;padding:10px 26px}
+.sim .phone{width:310px;background:#16202b;color:#fff;border-radius:34px;padding:22px 20px 24px;text-align:center;border:6px solid #2c3948;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:s-in .4s}
+.sim .phone.ring{animation:s-ring .5s infinite}
+@keyframes s-ring{25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+.sim .phone small{color:#9fb0c2}.sim .phone h3{margin:6px 0 2px;font-size:22px}
+.sim .phone img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;background:#fff;margin-top:8px}
+.sim .wave{display:flex;gap:4px;justify-content:center;align-items:center;height:44px;margin:10px 0}
+.sim .wave i{width:5px;height:6px;flex:none;border-radius:3px;background:#3ccf6d;animation:s-wv .7s ease-in-out infinite alternate}
+@keyframes s-wv{from{height:6px}to{height:40px}}
+.sim .sub{background:#22303f;border-radius:12px;padding:10px 12px;font-size:15px;text-align:left;min-height:70px;line-height:1.6}
+.sim .sopts{display:grid;gap:8px;margin-top:12px}.sim .sopts[hidden]{display:none}
+.sim .sopts button{border:0;border-radius:12px;padding:10px;background:#31455a;color:#fff;font-weight:700}.sim .sopts button:hover{background:#3f5a76}.sim .sopts button:disabled{opacity:.4}
+.sim .contacts{list-style:none;margin:10px 0 0;padding:0;text-align:left;display:grid;gap:6px}
+.sim .contacts li{background:#22303f;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14.5px}.sim .contacts li:hover{background:#31455a}.sim .contacts li small{display:block}.sim .contacts li.off{opacity:.4;pointer-events:none}
+/* AI 對話 */
+.sim .cl{display:grid;grid-template-rows:1fr auto;min-height:500px}
+.sim .chat{padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-height:330px;overflow:auto}
+.sim .msg{max-width:86%;border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.7;animation:s-in .3s}
+.sim .msg.u{align-self:flex-end;background:#e3ecff}.sim .msg.ai{align-self:flex-start;background:#f6f1e7;border:1px solid #eadfca}.sim .msg.ai b{color:#b4541f}
+.sim .msg.leak{background:var(--nobg);border:2px solid var(--red)}.sim .msg small{color:var(--mut)}
+.sim .compose{border-top:1px solid var(--line);padding:14px 18px;background:#fafbfd}.sim .compose:empty{display:none}
+.sim .compose h4{margin:0 0 8px;font-size:13.5px;color:var(--mut)}
+.sim .schips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sim .schips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px}.sim .schips button.on{border-color:var(--c);background:#e3ecff;color:var(--c)}
+.sim .pr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim .pr button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6}.sim .pr button.on{border-color:var(--c);background:#f2f6ff}.sim .pr button:disabled{opacity:.4}
+.sim .send{margin-top:12px;border:0;background:#b4541f;color:#fff;font-weight:900;border-radius:12px;padding:10px 28px}.sim .send:disabled{opacity:.5}
+/* 終端機 */
+.sim .term{height:330px;overflow:auto;padding:12px 16px}
+.sim .tout{margin:0;font:13.5px/1.7 Consolas,"Noto Sans TC",monospace;white-space:pre-wrap;word-break:break-all;color:#dbe4ee}
+.sim .tout .pm{color:#3ccf6d}.sim .tout .cm{color:#ffd76a}
+.sim .tctl{background:#1e2937;padding:12px 16px 16px;border-top:1px solid #2c3948}
+.sim .tgoal{margin:0 0 10px;font-size:15px}.sim .tgoal b{color:var(--sun)}
+.sim .tcmds{display:grid;gap:8px}
+.sim .tcmds button{text-align:left;border:1.5px solid #3a4a5c;background:#141c26;color:#dbe4ee;border-radius:10px;padding:9px 12px;font:13.5px/1.5 Consolas,"Noto Sans TC",monospace;word-break:break-all}
+.sim .tcmds button:hover{border-color:var(--sun)}.sim .tcmds button:disabled{opacity:.35;text-decoration:line-through}
+/* 表單、開關、排序、歸類 */
+.sim .form .vb{white-space:pre-wrap;line-height:2.3}.sim .form.v-code .vb{line-height:2.1}
+.sim select{font:inherit;font-size:.95em;border:2px solid var(--c);border-radius:8px;padding:3px 6px;background:#fff;color:var(--ink);max-width:100%}
+.sim select.good{border-color:var(--ok);background:var(--okbg);opacity:1}.sim select.bad{border-color:var(--red);background:var(--nobg)}
+.sim .sw{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sim .sw li{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:9px 14px}
+.sim .sw li>div{flex:1}.sim .sw small{display:block;color:var(--mut);font-size:13px}.sim .sw em{display:block;font-style:normal;color:var(--red);font-size:13.5px}
+.sim .sw li.good{border-color:var(--ok);background:var(--okbg)}.sim .sw li.bad{border-color:var(--red);background:var(--nobg)}
+.sim .sw button{position:relative;width:84px;height:34px;border-radius:17px;border:0;background:#c5ced8;flex:none;font-size:12.5px;font-weight:700;color:#fff;transition:background .2s}
+.sim .sw button i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s}
+.sim .sw button span{position:absolute;top:7px}.sim .sw button span:nth-of-type(1){left:10px;display:none}.sim .sw button span:nth-of-type(2){right:10px}
+.sim .sw button[aria-checked=true]{background:var(--ok)}.sim .sw button[aria-checked=true] i{left:53px}
+.sim .sw button[aria-checked=true] span:nth-of-type(1){display:block}.sim .sw button[aria-checked=true] span:nth-of-type(2){display:none}
+.sim .rk{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.sim .rk li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.sim .rk li>span{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;display:grid;place-items:center;flex:none}
+.sim .rk li>div{flex:1}.sim .rk small{display:block;color:var(--mut);font-size:13px}
+.sim .rk button{border:1.5px solid var(--line);background:#f7f9fc;border-radius:8px;width:36px;height:32px}
+.sim .rk li.good{border-color:var(--ok);background:var(--okbg)}.sim .rk li.bad{border-color:var(--red);background:var(--nobg)}
+.sim .pcard{min-height:96px;display:grid;place-items:center;margin-bottom:12px}
+.sim .pc{background:#fff8e0;border:2px solid var(--sun);border-radius:14px;padding:12px 20px;font-size:17px;font-weight:700;text-align:center;animation:s-drop .4s cubic-bezier(.2,1.2,.4,1);box-shadow:0 8px 20px rgba(22,32,43,.12);max-width:560px}
+.sim .pc small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.sim .sbins{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.sim .sbins button{border:2px dashed #b9c4d1;background:#f7f9fc;border-radius:14px;padding:10px;min-height:150px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.sim .sbins button:hover{border-color:var(--c);background:#f2f6ff}.sim .sbins .in{display:grid;gap:4px}
+.sim .sbins .in span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px;text-align:left;animation:s-in .3s}
+/* 開場、總結 */
+.sim .sum{display:grid;place-items:center;min-height:560px;text-align:center}
+.sim .sum .kick{font-weight:700;color:var(--c);margin:0}.sim .sum h3{font-size:26px;margin:0}.sim .sum h3.xl{font-size:36px}.sim .sum p{font-size:18px;color:var(--ink2);margin:8px auto 0;max-width:560px}
+.sim .three{display:flex;gap:16px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.sim .three b{width:150px;height:150px;border-radius:26px;background:var(--red);color:#fff;font-size:44px;font-weight:900;display:grid;place-items:center;animation:s-stamp .5s cubic-bezier(.2,1.6,.4,1) both;box-shadow:0 10px 26px rgba(214,64,43,.35);padding:8px;line-height:1.2}
+.sim .three b.sm{font-size:26px}.sim .three b:nth-child(2){animation-delay:.25s}.sim .three b:nth-child(3){animation-delay:.5s}.sim .three b:nth-child(4){animation-delay:.75s}
+.sim .go{margin-top:20px;border:0;background:var(--c);color:#fff;font-weight:900;font-size:19px;border-radius:999px;padding:14px 36px}
+.sim .lnk{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px}
+/* 遊戲 */
+.sim .g{max-width:760px;margin:0 auto}
+.sim .ghud{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-weight:700}.sim .life{font-size:18px;letter-spacing:1px}
+.sim .tbar{flex:1;height:12px;background:#fff;border-radius:9px;overflow:hidden}.sim .tbar i{display:block;height:100%;background:var(--ok);width:100%}.sim .tbar i.low{background:var(--red)}
+.sim .card{background:#fff;border-radius:16px;box-shadow:0 12px 34px rgba(22,32,43,.2);overflow:hidden;animation:s-drop .5s cubic-bezier(.2,1.2,.4,1)}
+.sim .card .ch{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#f1f4f8;font-weight:700;font-size:14px}.sim .card .ch span{font-size:20px}.sim .card .ch em{margin-left:auto;font-style:normal;font-weight:500;color:var(--mut)}
+.sim .card .cb{padding:14px 18px;font-size:16.5px;line-height:1.8}.sim .who2{display:block;font-size:15px}
+.sim .src{margin:0 18px 12px;border:1.5px dashed #b9c4d1;background:#f7f9fc;border-radius:10px;padding:8px 12px;font:13.5px/1.7 Consolas,"Noto Sans TC",monospace;animation:s-in .25s;word-break:break-all}
+.sim .gacts{display:flex;gap:8px;padding:0 18px 16px;flex-wrap:wrap}
+.sim .gacts button{flex:1;min-width:110px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-weight:700}
+.sim .gacts button:hover{transform:translateY(-2px);border-color:var(--c)}.sim .gacts .a0{flex:none;color:var(--ink2);font-weight:500;border-color:#b9c4d1}
+.sim .res{padding:14px 18px 18px;animation:s-in .3s}.sim .res>b{font-size:18px}.sim .res.ok>b{color:var(--ok)}.sim .res.mid>b{color:#b97a00}.sim .res.no>b{color:var(--red)}
+.sim .res p{margin:4px 0 12px;color:var(--ink2)}.sim .res button{border:0;background:var(--c);color:#fff;font-weight:900;border-radius:999px;padding:9px 26px}
+.sim .end{background:#fff;border-radius:18px;padding:26px;text-align:center;box-shadow:0 12px 34px rgba(22,32,43,.2);animation:s-in .4s}
+.sim .end .big svg{width:54px;height:54px}.sim .end h3{font-size:26px;margin:4px 0}
+.sim .end table{margin:12px auto;border-collapse:collapse;font-size:14.5px;text-align:left}.sim .end td{padding:4px 10px;border-bottom:1px solid var(--line)}
+.sim .end td.ok{color:var(--ok);font-weight:700}.sim .end td.no{color:var(--red);font-weight:700}.sim .end td.mid{color:#b97a00;font-weight:700}
+.sim .stips{text-align:left;background:#f7f9fc;border-radius:12px;padding:12px 16px;margin:12px auto;max-width:560px}.sim .stips ul{margin:6px 0 0;padding-left:20px}
+.sim .eacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.sim.cls{padding:0;max-width:none}.sim.cls .sscr{min-height:540px}
+@media (max-width:920px){.sim .smain{grid-template-columns:1fr}.sim .scoach{position:sticky;top:0;z-index:15;order:-1;grid-template-columns:1fr 1fr;gap:8px}.sim .scoach>div{padding:9px 12px}.sim .swho,.sim .snext{grid-column:1/-1}.sim .swho img{width:48px;height:48px}.sim .swho p{font-size:15px}.sim .ssig span{font-size:14px;padding:4px 2px}.sim .inbox{grid-template-columns:1fr}.sim .side{display:none}.sim .list li{grid-template-columns:100px 1fr}.sim .list li time{display:none}.sim .pr{grid-template-columns:1fr}.sim .sscr{min-height:0;padding:10px}.sim .sbins{grid-auto-flow:row}.sim .sbins button{min-height:70px}.sim .three b{width:104px;height:104px;font-size:30px}.sim .three b.sm{font-size:18px}}
+.sim .anon{width:96px;height:96px;border-radius:50%;background:#31455a;font-size:52px;display:grid;place-items:center;margin:8px auto 0}
+.sim .v-log .vh h3,.sim .v-code .vh h3{font:700 13px/1.6 Consolas,"Noto Sans TC",monospace;color:var(--mut);white-space:pre-wrap;margin:0 0 6px}
+.sim .win.dark .view{color:#dbe4ee}.sim .win.dark .vh h3{color:#fff}.sim .win.dark .q{color:#fff}
